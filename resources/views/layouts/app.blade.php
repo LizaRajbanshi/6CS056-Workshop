@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Training Institute')</title>
     <style>
         :root {
@@ -106,6 +107,7 @@
             display: inline-block;
         }
         button:hover, h1 + a:hover { background: var(--green-900); border-color: var(--green-900); }
+        button:disabled { opacity: .5; cursor: not-allowed; }
         form button[type=submit] { margin-top: 4px; }
 
         /* ---------- Flash + errors ---------- */
@@ -129,7 +131,7 @@
 
         /* ---------- Forms ---------- */
         label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
-        input[type=text], input[type=email], input[type=password],
+        input[type=text], input[type=email], input[type=password], input[type=search],
         input[type=number], input[type=date], select, textarea {
             width: 100%;
             font: inherit;

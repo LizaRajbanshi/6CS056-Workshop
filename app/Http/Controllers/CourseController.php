@@ -10,13 +10,40 @@ use Illuminate\Support\Facades\Gate;
 
 class CourseController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
-        $courses = $request->user()->role === 'admin'
-            ? Course::latest()->get()
-            : $request->user()->courses()->latest()->get();
+        // Only returns the page. Courses are loaded by JavaScript via search().
+        return view('course.list');
+    }
 
-        return view('course.list', ['courses' => $courses]);
+    public function search(Request $request)
+    {
+        $search  = trim((string) $request->query('search', ''));
+        $page    = max(1, (int) $request->query('page', 1));
+        $perPage = 10;
+        $user    = $request->user();
+
+        // Admin searches every course, a normal user only their own.
+        $query = $user->role === 'admin'
+            ? Course::query()
+            : $user->courses();
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $total = $query->count();
+
+        $courses = $query->orderBy('id')
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get();
+
+        return response()->json([
+            'courses'      => $courses,
+            'current_page' => $page,
+            'last_page'    => max(1, (int) ceil($total / $perPage)),
+        ]);
     }
 
     public function create()

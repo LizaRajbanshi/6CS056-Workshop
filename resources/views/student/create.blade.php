@@ -3,46 +3,31 @@
 @section('title', 'Create Student')
 
 @section('content')
-    <h1>Create Student</h1>
-
-    @include('partials.errors')
-
-    <form action="{{ route('students.store') }}" method="POST">
-        @csrf
-
-        <div>
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" value="{{ old('name') }}">
+    <div class="mx-auto w-full max-w-2xl rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
+        <div class="mb-6">
+            <h1 class="text-2xl font-semibold text-gray-900">Create Student</h1>
+            <p class="mt-1 text-sm text-gray-600">Add a new student record.</p>
         </div>
-        <br>
 
-        <div>
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" value="{{ old('email') }}">
-        </div>
-        <br>
+        @include('partials.errors')
 
-        <div>
-            <label for="phone">Phone</label>
-            <input type="text" id="phone" name="phone" value="{{ old('phone') }}">
-        </div>
-        <br>
+        <form action="{{ route('students.store') }}" method="POST" class="space-y-4">
+            @csrf
 
-        <div>
-            <label for="address">Address</label>
-            <textarea id="address" name="address">{{ old('address') }}</textarea>
-        </div>
-        <br>
+            <x-form-input label="Name" name="name" :value="old('name')" />
+            <x-form-input label="Email" name="email" type="email" :value="old('email')" />
+            <x-form-input label="Phone" name="phone" :value="old('phone')" />
+            <x-form-textarea label="Address" name="address" :value="old('address')" rows="3" />
+            <x-form-input label="Date of Birth" name="date_of_birth" type="date" :value="old('date_of_birth')" />
 
-        <div>
-            <label for="date_of_birth">Date of Birth</label>
-            <input type="date" id="date_of_birth" name="date_of_birth" value="{{ old('date_of_birth') }}">
-        </div>
-        <br>
-
-        <button type="submit">Create Student</button>
-    </form>
-
-    <br>
-    <a href="{{ route('students.index') }}">Back to Students</a>
+            <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+                <button type="submit" class="inline-flex w-full items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 sm:w-auto">
+                    Create Student
+                </button>
+                <a href="{{ route('students.index') }}" class="inline-flex w-full items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 sm:w-auto">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
 @endsection
